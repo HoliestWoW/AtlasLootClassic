@@ -92,16 +92,21 @@ local function LoaderEvents(frame, event, arg1)
 			collectgarbage("collect")
 		end
 		if LoaderQueue[arg1] then
-			if type(LoaderQueue[arg1]) == "function" then
-				LoaderQueue[arg1](arg1)
-			elseif type(LoaderQueue[arg1]) == "table" then
-				for i = 1, #LoaderQueue[arg1] do
-					if type(LoaderQueue[arg1][i]) == "function" then
-						LoaderQueue[arg1][i](arg1)
+			local addonName = arg1
+			local queue = LoaderQueue[arg1]
+			LoaderQueue[arg1] = nil
+			
+			C_Timer.After(0, function()
+				if type(queue) == "function" then
+					queue(addonName)
+				elseif type(queue) == "table" then
+					for i = 1, #queue do
+						if type(queue[i]) == "function" then
+							queue[i](addonName)
+						end
 					end
 				end
-			end
-			LoaderQueue[arg1] = nil
+			end)
 		end
 	elseif event == "PLAYER_REGEN_ENABLED" then
 		for k,v in pairs(LoaderQueue) do

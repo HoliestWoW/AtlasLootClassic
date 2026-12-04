@@ -951,3 +951,117 @@ data["Insignia"] = {
 		PVP_RANKS,
 	},
 }
+
+local _, _, _, tocversion = GetBuildInfo()
+local isForever = (_G.AtlasLoot and _G.AtlasLoot.IS_FOREVER) or _G.ATLASLOOT_FOREVER or ((tocversion or 0) >= 16000 and (tocversion or 0) < 20000)
+if isForever then
+	-- 1. Update ClassSets with all 30 Epic & 30 Rare Forever PvP Sets (Multi-Spec + Cross-Faction)
+	data["ClassSets"].items[1][ALLIANCE_DIFF] = {
+		{ 1,  392 },  -- Warlock: Field Marshal's Threads
+		{ 2,  388 },  -- Mage: Field Marshal's Regalia
+		{ 3,  2074 }, -- Priest: Field Marshal's Investiture (Holy / Disc)
+		{ 4,  389 },  -- Priest: Field Marshal's Raiment (Shadow)
+		{ 6,  394 },  -- Rogue: Field Marshal's Vestments
+		{ 7,  2077 }, -- Druid: Field Marshal's Refuge (Restoration)
+		{ 8,  2078 }, -- Druid: Field Marshal's Wildhide (Balance)
+		{ 9,  397 },  -- Druid: Field Marshal's Sanctuary (Feral)
+		{ 11, 395 },  -- Hunter: Field Marshal's Pursuit
+		{ 13, 384 },  -- Warrior: Field Marshal's Battlegear
+		{ 16, 402 },  -- Paladin: Field Marshal's Aegis (Holy)
+		{ 17, 2087 }, -- Paladin: Field Marshal's Vindication (Retribution)
+		{ 19, 2093 }, -- Shaman: Field Marshal's Wartide (Restoration)
+		{ 20, 2097 }, -- Shaman: Field Marshal's Thunderfist (Elemental)
+		{ 21, 2089 }, -- Shaman: Field Marshal's Earthshaker (Enhancement)
+	}
+	data["ClassSets"].items[1][HORDE_DIFF] = {
+		{ 1,  391 },  -- Warlock: Warlord's Threads
+		{ 2,  387 },  -- Mage: Warlord's Regalia
+		{ 3,  2073 }, -- Priest: Warlord's Investiture (Holy / Disc)
+		{ 4,  390 },  -- Priest: Warlord's Raiment (Shadow)
+		{ 6,  393 },  -- Rogue: Warlord's Vestments
+		{ 7,  2076 }, -- Druid: Warlord's Refuge (Restoration)
+		{ 8,  2079 }, -- Druid: Warlord's Wildhide (Balance)
+		{ 9,  398 },  -- Druid: Warlord's Sanctuary (Feral)
+		{ 11, 396 },  -- Hunter: Warlord's Pursuit
+		{ 13, 383 },  -- Warrior: Warlord's Battlegear
+		{ 16, 2083 }, -- Paladin: Warlord's Aegis (Holy)
+		{ 17, 2085 }, -- Paladin: Warlord's Vindication (Retribution)
+		{ 19, 2091 }, -- Shaman: Warlord's Wartide (Restoration)
+		{ 20, 2095 }, -- Shaman: Warlord's Thunderfist (Elemental)
+		{ 21, 386 },  -- Shaman: Warlord's Earthshaker (Enhancement)
+	}
+	data["ClassSets"].items[2][ALLIANCE_DIFF] = {
+		{ 1,  346 },  -- Warlock: Lieutenant Commander's Threads
+		{ 2,  343 },  -- Mage: Lieutenant Commander's Regalia
+		{ 3,  2075 }, -- Priest: Lieutenant Commander's Investiture (Holy / Disc)
+		{ 4,  344 },  -- Priest: Lieutenant Commander's Raiment (Shadow)
+		{ 6,  348 },  -- Rogue: Lieutenant Commander's Vestments
+		{ 7,  551 },  -- Druid: Lieutenant Commander's Refuge (Restoration)
+		{ 8,  2081 }, -- Druid: Lieutenant Commander's Wildhide (Balance)
+		{ 9,  381 },  -- Druid: Lieutenant Commander's Sanctuary (Feral)
+		{ 11, 362 },  -- Hunter: Lieutenant Commander's Pursuit
+		{ 13, 282 },  -- Warrior: Lieutenant Commander's Battlegear
+		{ 16, 401 },  -- Paladin: Lieutenant Commander's Aegis (Holy)
+		{ 17, 2086 }, -- Paladin: Lieutenant Commander's Vindication (Retribution)
+		{ 19, 2092 }, -- Shaman: Lieutenant Commander's Wartide (Restoration)
+		{ 20, 2096 }, -- Shaman: Lieutenant Commander's Thunderfist (Elemental)
+		{ 21, 2088 }, -- Shaman: Lieutenant Commander's Earthshaker (Enhancement)
+	}
+	data["ClassSets"].items[2][HORDE_DIFF] = {
+		{ 1,  345 },  -- Warlock: Champion's Threads
+		{ 2,  546 },  -- Mage: Champion's Regalia
+		{ 3,  2072 }, -- Priest: Champion's Investiture (Holy / Disc)
+		{ 4,  549 },  -- Priest: Champion's Raiment (Shadow)
+		{ 6,  522 },  -- Rogue: Champion's Vestments
+		{ 7,  539 },  -- Druid: Champion's Refuge (Restoration)
+		{ 8,  2080 }, -- Druid: Champion's Wildhide (Balance)
+		{ 9,  382 },  -- Druid: Champion's Sanctuary (Feral)
+		{ 11, 361 },  -- Hunter: Champion's Pursuit
+		{ 13, 281 },  -- Warrior: Champion's Battlegear
+		{ 16, 2082 }, -- Paladin: Champion's Aegis (Holy)
+		{ 17, 2084 }, -- Paladin: Champion's Vindication (Retribution)
+		{ 19, 2090 }, -- Shaman: Champion's Wartide (Restoration)
+		{ 20, 2094 }, -- Shaman: Champion's Thunderfist (Elemental)
+		{ 21, 301 },  -- Shaman: Champion's Earthshaker (Enhancement)
+	}
+
+	-- Add Rank 6 Tabards (Knight's Colors & Stone Guard's Herald) to Armor
+	table.insert(data["Armor"].items[1][ALLIANCE_DIFF], { 17, 272695 }) -- Knight's Colors
+	table.insert(data["Armor"].items[1][HORDE_DIFF], { 17, 272450 }) -- Stone Guard's Herald
+
+	-- Add Cross-Faction Insignias (Alliance Shaman & Horde Paladin)
+	table.insert(data["Insignia"].items[1][ALLIANCE_DIFF], { 9, 18845 }) -- Shaman
+	table.insert(data["Insignia"].items[1][HORDE_DIFF], { 9, 18864 }) -- Paladin
+
+	-- Swap any Classic PvP item IDs that have Forever (272xxx+) replacements
+	local FOREVER_PVP_ITEM_SWAPS = {
+		[15196] = 272694, -- Private's Tabard
+		[15197] = 272449, -- Scout's Tabard
+		[16341] = 272451, -- Sergeant's Cloak
+		[16532] = 272581, -- First Sergeant's Mail Wristguards
+		[18427] = 272451, -- Sergeant's Cloak
+		[18429] = 272580, -- First Sergeant's Plate Bracers
+		[18430] = 272580, -- First Sergeant's Plate Bracers
+		[18432] = 272581, -- First Sergeant's Mail Wristguards
+		[18461] = 272451, -- Sergeant's Cloak
+	}
+	for _, secName in ipairs({ "AlteracValley", "WarsongGulch", "ArathiBasin", "Armor", "Weapons", "PvPMounts", "Insignia" }) do
+		local sec = data[secName]
+		if sec and sec.items then
+			for _, sub in ipairs(sec.items) do
+				for _, diffKey in ipairs({ ALLIANCE_DIFF, HORDE_DIFF, NORMAL_DIFF }) do
+					local list = sub[diffKey]
+					if list then
+						for _, entry in ipairs(list) do
+							if type(entry[2]) == "number" and FOREVER_PVP_ITEM_SWAPS[entry[2]] then
+								entry[2] = FOREVER_PVP_ITEM_SWAPS[entry[2]]
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+
+
+end

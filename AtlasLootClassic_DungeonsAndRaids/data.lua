@@ -23,6 +23,7 @@ local isForever = AtlasLoot.IS_FOREVER or _G.ATLASLOOT_FOREVER or (buildTOC >= 1
 local GetForVersion = AtlasLoot.ReturnForGameVersion
 
 local NORMAL_DIFF = data:AddDifficulty("NORMAL", nil, nil, nil, true)
+local RAID10_DIFF = isForever and data:AddDifficulty(AL["10 Raids"] or "10 Raids", "10raid") or nil
 local RAID20_DIFF = data:AddDifficulty("20RAID")
 local RAID40_DIFF = data:AddDifficulty("40RAID")
 
@@ -44,6 +45,7 @@ local QUEST_EXTRA_ITTYPE = data:AddExtraItemTableType("Quest")
 local PRICE_EXTRA_ITTYPE = data:AddExtraItemTableType("Price")
 
 local DUNGEON_CONTENT = data:AddContentType(AL["Dungeons"], ATLASLOOT_DUNGEON_COLOR)
+local RAID10_CONTENT = isForever and data:AddContentType(AL["10 Raids"] or "10 Raids", ATLASLOOT_RAID10_COLOR or ATLASLOOT_RAID20_COLOR) or nil
 local RAID20_CONTENT = data:AddContentType(AL["20 Raids"], ATLASLOOT_RAID20_COLOR)
 local RAID40_CONTENT = data:AddContentType(AL["40 Raids"], ATLASLOOT_RAID40_COLOR)
 
@@ -331,8 +333,8 @@ data["Ragefire"] = {
 
 if isForever then
 	data["HallofThanes"] = {
-		MapID = 16919, -- Replace with actual Map ID
-		InstanceID = 3065, -- Auto-synced from DungeonEncounter.csv
+		MapID = 16919,
+		InstanceID = 3065,
 		AtlasModule = ATLAS_MODULE_NAME,
 		AtlasMapID = "HallofThanes",
 		AtlasMapFile = "HallofThanes",
@@ -342,6 +344,8 @@ if isForever then
 		items = {
 			{ -- HoTFaldrim
 				name = AL["Faldrim Anvilmar"],
+				npcID = 261306,
+				DisplayIDs = {{142826}},
 				AtlasMapBossID = 1,
 				[NORMAL_DIFF] = {
 					{ 1,  271096 }, -- Aetherwisp Bracers
@@ -351,15 +355,19 @@ if isForever then
 			},
 			{ -- HoTMagmatus
 				name = AL["Magmatus"],
+				npcID = 261316,
+				DisplayIDs = {{1070}},
 				AtlasMapBossID = 2,
 				[NORMAL_DIFF] = {
 					{ 1,  271095 }, -- Fang of Magmatus
-					{ 2,  270230 }, -- kindlegem girdle
-					{ 3,  270231 }, -- flamefist grips
+					{ 2,  270230 }, -- Kindlegem Girdle
+					{ 3,  270231 }, -- Flamefist Grips
 				},
 			},
 			{ -- HoTPlunder
 				name = AL["Plunder"],
+				npcID = 261311,
+				DisplayIDs = {{142840}},
 				AtlasMapBossID = 3,
 				[NORMAL_DIFF] = {
 					{ 1,  270229 }, -- Treads of the Protector Golem
@@ -369,11 +377,14 @@ if isForever then
 			},
 			{ -- HoTDurgen
 				name = AL["Durgen Dirgehammer"],
+				npcID = 261319,
+				DisplayIDs = {{142837}},
 				AtlasMapBossID = 4,
 				[NORMAL_DIFF] = {
 					{ 1,  270256 }, -- Durgen's Crescent Axe
 					{ 2,  270261 }, -- Robes of the Disgraced Thane
 					{ 3,  270260 }, -- Direhammer Leggings
+					{ 16, 274286 }, -- Durgen Dirgehammer's Head
 				},
 			},
 		},
@@ -381,7 +392,8 @@ if isForever then
 
 	data["RuinsofLordaeron"] = {
 		MapID = 16611,
-		InstanceID = 2999, -- Auto-synced from DungeonEncounter.csv
+		InstanceID = 2999,
+		SubAreaIDs = { 16612, 16614, 16615, 16617 },
 		AtlasModule = ATLAS_MODULE_NAME,
 		AtlasMapID = "RuinsofLordaeron",
 		AtlasMapFile = "RuinsofLordaeron",
@@ -392,6 +404,7 @@ if isForever then
 			{
 				name = AL["Witherfang"],
 				npcID = 250483,
+				DisplayIDs = {{144189}},
 				AtlasMapBossID = 1,
 				[NORMAL_DIFF] = {
 					{ 1, 271201 }, -- Atrophic Girdle
@@ -401,6 +414,8 @@ if isForever then
 			},
 			{
 				name = AL["The Baron"],
+				npcID = 250660,
+				DisplayIDs = {{144188}},
 				AtlasMapBossID = 2,
 				[NORMAL_DIFF] = {
 					{ 1, 271205 }, -- Abomination Bones
@@ -410,24 +425,32 @@ if isForever then
 			},
 			{
 				name = AL["The Abandoned"],
+				npcID = 250631,
+				DisplayIDs = {{138667}},
 				AtlasMapBossID = 3,
 				[NORMAL_DIFF] = {
 					{ 1, 271208 }, -- Grip of Fear
-					{ 2, 271207 }, -- Wispcloth Leggings
+					{ 2, 271207 }, -- Rotmender's Leggings
 					{ 3, 271216 }, -- Scepter of the Abandoned
 				},
 			},
 			{
 				name = AL["Rath'mael"],
+				npcID = 250657,
+				DisplayIDs = {{144175}},
 				AtlasMapBossID = 4,
 				[NORMAL_DIFF] = {
 					{ 1, 271215 }, -- Coldspire Staff
-					{ 2, 271214 }, -- Frostbane Treads
-					{ 3, 271213 }, -- Mirror of Rath'mael 
+					{ 2, 271214 }, -- Rotmender's Treads
+					{ 3, 271213 }, -- Mirror of Rath'mael
+					{ 16, 273085 }, -- Blueprint: Fermenter
+					{ 17, 273103 }, -- Blueprint: Arcane Salvager
 				},
 			},
 			{
 				name = AL["Bjork"],
+				npcID = 256097,
+				DisplayIDs = {{144170}},
 				AtlasMapBossID = 5,
 				[NORMAL_DIFF] = {
 					{ 1, 271209 }, -- Bonerust Leggings
@@ -438,9 +461,9 @@ if isForever then
 			{
 				name = AL["Lordaeron Captain"],
 				specialType = "rare",
-				npcID = 0,
+				npcID = 255699,
 				Level = 18,
-				DisplayIDs = {{3224}},
+				DisplayIDs = {{139050}},
 				[NORMAL_DIFF] = {
 					{ 1, 6641 }, -- Haunting Blade
 					{ 2, 6642 }, -- Phantom Armor
@@ -448,10 +471,23 @@ if isForever then
 			},
 			{
 				name = AL["Viktor the Vile"],
+				npcID = 256035,
+				DisplayIDs = {{139455}},
 				[NORMAL_DIFF] = {
 					{ 1, 271211 }, -- Vilewalkers
 					{ 2, 271212 }, -- Bloodied Chestwraps
 					{ 3, 271218 }, -- Vileblood Scimitar
+				},
+			},
+			{
+				name = AL["Trash"],
+				ExtraList = true,
+				[NORMAL_DIFF] = {
+					{ 1, 286977 }, -- Sword of the Fallen
+					{ 2, 286978 }, -- Rotmender's Garb
+					{ 3, 286979 }, -- Rotmender's Gloves
+					{ 4, 286980 }, -- Rotmender's Sash
+					{ 5, 286981 }, -- Death Bindings
 				},
 			},
 		},
@@ -494,6 +530,8 @@ data["WailingCaverns"] = {
 				{ 3,  5404 }, -- Serpent's Shoulders
 				{ 4,  6446 }, -- Snakeskin Bag
 				isForever and { 2, 273088 } or nil, -- Snake Eye Kaleidoscope
+				isForever and { 5, 2079 } or nil, -- Searing Blade
+				isForever and { 6, 3318 } or nil, -- Bristlebark Boots
 			},
 		},
 		{ -- WCKresh
@@ -506,6 +544,7 @@ data["WailingCaverns"] = {
 				{ 1,  13245 }, -- Kresh's Back
 				{ 3,  6447 }, -- Worn Turtle Shell Shield
 				isForever and { 2, 273084 } or nil, -- Cloak of Hermitic Bliss
+				isForever and { 4, 4717 } or nil, -- Mystic's Robe
 			},
 		},
 		{ -- WCLordPythas
@@ -519,6 +558,7 @@ data["WailingCaverns"] = {
 				{ 1,  6472 }, -- Stinging Viper
 				{ 3,  6473 }, -- Armor of the Fang
 				isForever and { 2, 273089 } or nil, -- Slither Cord
+				isForever and { 4, 4707 } or nil, -- Stormbringer Belt
 			},
 		},
 		{ -- WCSkum
@@ -531,6 +571,7 @@ data["WailingCaverns"] = {
 				{ 1,  6449 }, -- Glowing Lizardscale Cloak
 				{ 3,  6448 }, -- Tail Spike
 				isForever and { 2, 273137 } or nil, -- Skum's Bucket
+				isForever and { 4, 4702 } or nil, -- Hulking Bands
 			},
 		},
 		{ -- WCLordSerpentis
@@ -544,6 +585,7 @@ data["WailingCaverns"] = {
 				{ 3,  5970 }, -- Serpent Gloves
 				{ 4,  10411 }, -- Footpads of the Fang
 				{ 5,  6459 }, -- Savage Trodders
+				isForever and { 2, 6299 } or nil, -- Feral Buckler
 			},
 		},
 		{ -- WCVerdan
@@ -556,6 +598,9 @@ data["WailingCaverns"] = {
 				{ 1,  6630 }, -- Seedcloud Buckler
 				{ 2,  6631 }, -- Living Root
 				{ 4,  6629 }, -- Sporid Cape
+				isForever and { 5, 6608 } or nil, -- Sanguine Sandals
+				isForever and { 6, 4716 } or nil, -- Wrangler's Belt
+				isForever and { 7, 4744 } or nil, -- Lead Band
 			},
 		},
 		{ -- WCMutanus
@@ -569,6 +614,9 @@ data["WailingCaverns"] = {
 				{ 1,  6461 }, -- Slime-encrusted Pads
 				{ 2,  6627 }, -- Mutant Scale Breastplate
 				{ 3,  6463 }, -- Deep Fathom Ring
+				isForever and { 4, 4713 } or nil, -- Wrangler's Cloak
+				isForever and { 5, 4745 } or nil, -- Volcanic Rock Ring
+				isForever and { 6, 14571 } or nil, -- Prospector's Woolies
 				{ 16,  10441 }, -- Glowing Shard
 			},
 		},
@@ -589,6 +637,8 @@ data["WailingCaverns"] = {
 			ExtraList = true,
 			[NORMAL_DIFF] = {
 				{ 1,  10413 }, -- Gloves of the Fang
+				isForever and { 2, 1485 } or nil, -- Gargoyle's Bite
+				isForever and { 3, 4720 } or nil, -- War Paint Bindings
 			},
 		},
 	},
@@ -719,6 +769,7 @@ data["TheDeadmines"] = {
 				{ 3, 5197 },	-- Cookie's Tenderizer
 				{ 5, 8490 },	-- Cat Carrier (Siamese)
 				isForever and { 2, 273298 } or nil,	-- Lookie's Spyglass
+				isForever and { 4, 11997 } or nil,	-- Viridian Band
 			},
 		},
 		{	--DMDefiasGunpowder
@@ -734,6 +785,17 @@ data["TheDeadmines"] = {
 			ExtraList = true,
 			[NORMAL_DIFF] = {
 				{ 1, 8492 },	-- Parrot Cage (Green Wing Macaw)
+				isForever and { 2, 10401 } or nil,	-- Blackened Defias Gloves
+				isForever and { 3, 10400 } or nil,	-- Blackened Defias Leggings
+				isForever and { 4, 10402 } or nil,	-- Blackened Defias Boots
+				isForever and { 5, 1958 } or nil,	-- Stonemason Trousers
+				isForever and { 6, 1930 } or nil,	-- Stonemason Cloak
+				isForever and { 7, 1929 } or nil,	-- Silk-threaded Trousers
+				isForever and { 8, 1943 } or nil,	-- Goblin Mail Leggings
+				isForever and { 9, 1944 } or nil,	-- Metalworking Gloves
+				isForever and { 10, 1945 } or nil,	-- Woodworking Gloves
+				isForever and { 11, 1925 } or nil,	-- Blackwater Cutlass
+				isForever and { 12, 1936 } or nil,	-- Goblin Screwdriver
 			},
 		},
 		KEYS,
@@ -761,6 +823,7 @@ data["ShadowfangKeep"] = {
 				{ 1,  5254 }, -- Rugged Spaulders
 				isForever and { 2 , 273456 } or nil, -- Cell Keeper's Claws
 				isForever and { 3 , 273457 } or nil, -- Sorcerer Collar
+				isForever and { 4 , 6532 } or nil, -- Inscribed Leather Breastplate
 			},
 		},
 		{ -- SFKFelSteed
@@ -796,6 +859,7 @@ data["ShadowfangKeep"] = {
 				{ 1,  6321 }, -- Silverlaine's Family Seal
 				{ 3,  6323 }, -- Baron's Scepter
 				isForever and { 4 , 273637 } or nil, -- Blade of Silverlaine
+				isForever and { 2 , 6598 } or nil, -- Lambent Scale Bracers
 			},
 		},
 		{ -- SFKSpringvale
@@ -808,6 +872,8 @@ data["ShadowfangKeep"] = {
 				{ 1,  6320 }, -- Commander's Crest
 				{ 4,  3191 }, -- Arced War Axe
 				isForever and { 2 , 273643 } or nil, -- Worgenbane Talisman
+				isForever and { 3 , 6598 } or nil, -- Lambent Scale Bracers
+				isForever and { 5 , 6599 } or nil, -- Lambent Scale Girdle
 			},
 		},
 		{ -- SFKOdotheBlindwatcher
@@ -820,6 +886,8 @@ data["ShadowfangKeep"] = {
 				{ 1,  6318 }, -- Odo's Ley Staff
 				{ 3,  6319 }, -- Girdle of the Blindwatcher
 				isForever and { 4 , 273645 } or nil, -- Blindwatcher's Sight
+				isForever and { 2 , 6567 } or nil, -- Bright Pants
+				isForever and { 5 , 6563 } or nil, -- Shimmering Armor
 			},
 		},
 		{ -- SFKDeathswornCaptain
@@ -854,6 +922,8 @@ data["ShadowfangKeep"] = {
 				{ 1,  6340 }, -- Fenrus' Hide
 				{ 2,  3230 }, -- Black Wolf Bracers
 				isForever and { 3 , 273646 } or nil, -- Half-Eaten Boots
+				isForever and { 4 , 6573 } or nil, -- Emblazoned Buckler
+				isForever and { 5 , 6590 } or nil, -- Superior Buckler
 			},
 		},
 		{ -- SFKWolfMasterNandos
@@ -865,6 +935,8 @@ data["ShadowfangKeep"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  3748 }, -- Feline Mantle
 				{ 3,  6314 }, -- Wolfmaster Cape
+				isForever and { 2 , 6598 } or nil, -- Lambent Scale Bracers
+				isForever and { 4 , 6480 } or nil, -- Worgpelt Leggings
 			},
 		},
 		{ -- SFKArchmageArugal
@@ -877,6 +949,9 @@ data["ShadowfangKeep"] = {
 				{ 1,  6324 }, -- Robes of Arugal
 				{ 2,  6392 }, -- Belt of Arugal
 				{ 3,  6220 }, -- Meteor Shard
+				isForever and { 4 , 6581 } or nil, -- Scaled Leather Bracers
+				isForever and { 5 , 6602 } or nil, -- Dervish Gloves
+				isForever and { 6 , 6584 } or nil, -- Superior Tunic
 			},
 		},
 		{ -- SFKTrash
@@ -894,6 +969,7 @@ data["ShadowfangKeep"] = {
 				{ 9,  3194 }, -- Black Malice
 				{ 10, 2205 }, -- Duskbringer
 				{ 11, 1484 }, -- Witching Stave
+				isForever and { 12, 6341 } or nil, -- Eerie Stable Lantern
 			},
 		},
 		{ -- SFKSever
@@ -952,7 +1028,8 @@ data["ShadowfangKeep"] = {
 if isForever then
 	data["ExcavationSite"] = {
 		MapID = 16732,
-		InstanceID = 2998, -- Auto-synced from DungeonEncounter.csv
+		InstanceID = 2998,
+		SubAreaIDs = { 16877, 16878, 16879, 16880 },
 		AtlasModule = ATLAS_MODULE_NAME,
 		AtlasMapID = "ExcavationSite",
 		AtlasMapFile = "ExcavationSite",
@@ -962,29 +1039,61 @@ if isForever then
 		items = {
 			{
 				name = AL["Saltspine"],
+				npcID = 260322,
+				DisplayIDs = {{144209}},
 				AtlasMapBossID = 1,
 				[NORMAL_DIFF] = {
+					{ 1, 273022 }, -- Supple Bellyskin Leggings
+					{ 2, 273023 }, -- Saltscale Girdle
+					{ 3, 273024 }, -- Glinteye Slippers
 				},
 			},
 			{
 				name = AL["Shadetooth"],
-				AtlasMapBossID = 1,
+				npcID = 260325,
+				DisplayIDs = {{144210}},
+				AtlasMapBossID = 2,
 				[NORMAL_DIFF] = {
+					{ 1, 273025 }, -- Raptorclaw Greaves
+					{ 2, 273026 }, -- Garb of Florid Feathers
+					{ 3, 273027 }, -- Raptor's Gaze
+					{ 16, 273106 }, -- Blueprint: Greenhouse
 				},
 			},
 			{
 				name = AL["Highland Horror"],
-				AtlasMapBossID = 1,
+				npcID = 260808,
+				DisplayIDs = {{9010}},
+				AtlasMapBossID = 3,
 				[NORMAL_DIFF] = {
+					{ 1, 270180 }, -- Horrible Rootcore
 				},
 			},
 			{
 				name = AL["Relic Guardian"],
-				AtlasMapBossID = 1,
+				npcID = 260326,
+				DisplayIDs = {{144224}},
+				AtlasMapBossID = 4,
 				[NORMAL_DIFF] = {
+					{ 1, 273028 }, -- Reliquary Mantle
+					{ 2, 273029 }, -- Golemsight Long Gun
+					{ 3, 273030 }, -- Ring of Power Regulation
+					{ 16, 273097 }, -- Blueprint: Rock Garden
+					{ 17, 270865 }, -- Titan Relic
 				},
 			},
-			
+			{
+				name = AL["Trash"],
+				ExtraList = true,
+				[NORMAL_DIFF] = {
+					{ 1, 287068 }, -- Excavated Dagger
+					{ 2, 286982 }, -- Unearthed Barrier
+					{ 3, 286983 }, -- Ancient Cleaver
+					{ 4, 286984 }, -- Mark of the Marsh
+					{ 5, 286985 }, -- Thicket Bindings
+					{ 6, 286986 }, -- Abandoned Leggings
+				},
+			},
 		},
 	}
 end
@@ -1009,6 +1118,7 @@ data["BlackfathomDeeps"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  6907 }, -- Tortoise Armor
 				{ 3,  6908 }, -- Ghamoo-ra's Bind
+				isForever and { 2,  273839 } or nil, -- Spiked Shell Band
 			},
 		},
 		{ -- BFDLadySarevess
@@ -1033,6 +1143,7 @@ data["BlackfathomDeeps"] = {
 				{ 1,  6906 }, -- Algae Fists
 				{ 3,  6905 }, -- Reef Axe
 				{ 5,  1470 }, -- Murloc Skin Bag
+				isForever and { 2,  273840 } or nil, -- Cursed Murloc Eye
 			},
 		},
 		{ -- BFDBaronAquanis
@@ -1089,10 +1200,11 @@ data["BlackfathomDeeps"] = {
 			name = AL["Lorgus Jett"],
 			npcID = 12902,
 			Level = 26,
-			DisplayIDs = {{12902}},
+			DisplayIDs = {{12822}},
 			[NORMAL_DIFF] = {
 				isForever and { 1, 273842 } or nil, -- Treacherous Treads
 				isForever and { 2, 273843 } or nil, -- Fallenroot Longbow
+				isForever and { 3, 273841 } or nil, -- Twilight Maul
 			},
 		} or nil,
 		{ -- BFDTrash
@@ -1110,6 +1222,7 @@ data["BlackfathomDeeps"] = {
 				{ 9,  3417 }, -- Onyx Claymore
 				{ 10, 3415 }, -- Staff of the Friar
 				{ 11, 2271 }, -- Staff of the Blessed Seer
+				isForever and { 12, 4731 } or nil, -- Scholarly Robes
 			},
 		},
 	},
@@ -1135,6 +1248,7 @@ data["TheStockade"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  2280 }, -- Kam's Walking Stick
 				isForever and { 2, 273808 } or nil, -- Bridgebreaker Bindings
+				isForever and { 3, 273807 } or nil, -- Demolition Girdle
 			},
 		},
 		{ -- SWStBruegalIronknuckle
@@ -1181,8 +1295,9 @@ data["TheStockade"] = {
 			Level = 28,
 			DisplayIDs = {{1122}},
 			[NORMAL_DIFF] = {
-				{ 1, 273809 }, -- Hamhocks' Cleaver
+				{ 1, 273809 }, -- Hamhock's Cleaver
 				{ 2, 273810 }, -- Ogre Grips
+				{ 3, 273811 }, -- Repurposed Rack
 			},
 		} or nil,
 		isForever and { -- Forever Encounter #2759
@@ -1191,6 +1306,9 @@ data["TheStockade"] = {
 			Level = 26,
 			DisplayIDs = {{1619}},
 			[NORMAL_DIFF] = {
+				{ 1, 273817 }, -- Graverobber's Shovel
+				{ 2, 273819 }, -- Boneslicer
+				{ 3, 273820 }, -- Nightskulker Ring
 			},
 		} or nil,
 		{ -- SWStTrash
@@ -1207,7 +1325,8 @@ data["TheStockade"] = {
 if isForever then
 	data["CityofDalaran"] = {
 		MapID = 16560,
-		InstanceID = 2959, -- Auto-synced from DungeonEncounter.csv
+		InstanceID = 2959,
+		SubAreaIDs = { 16558, 16559 },
 		AtlasModule = ATLAS_MODULE_NAME,
 		AtlasMapID = "CityofDalaran",
 		AtlasMapFile = "CityofDalaran",
@@ -1217,59 +1336,116 @@ if isForever then
 		items = {
 			{
 				name = AL["Arcane Anomaly"],
+				npcID = 245999,
+				DisplayIDs = {{129891}},
 				AtlasMapBossID = 1,
 				[NORMAL_DIFF] = {
+					{ 1, 273031 }, -- Runemender's Seal
+					{ 2, 273034 }, -- Ephemeral Grips
+					{ 3, 273035 }, -- Mana-Warped Chain Shirt
 				},
 			},
 			{
 				name = AL["Fel Ancient"],
-				AtlasMapBossID = 1,
+				npcID = 246003,
+				DisplayIDs = {{129894}},
+				AtlasMapBossID = 2,
 				[NORMAL_DIFF] = {
+					{ 1, 273037 }, -- Felbough Arm
+					{ 2, 273038 }, -- Garb of Fallen Felbark
+					{ 3, 273039 }, -- Blightleaf Rope
 				},
 			},
 			{
 				name = AL["Mana Devourer"],
-				AtlasMapBossID = 1,
+				npcID = 246008,
+				DisplayIDs = {{129895}},
+				AtlasMapBossID = 3,
 				[NORMAL_DIFF] = {
+					{ 1, 273040 }, -- Spine of the Devourer
+					{ 2, 273041 }, -- Slitherwrap Girdle
+					{ 3, 273042 }, -- Manascale Treads
 				},
 			},
 			{
-				name = AL["Mana Elemental"],
-				AtlasMapBossID = 1,
+				name = AL["Arcanic Enigma"],
+				npcID = 246016,
+				DisplayIDs = {{129900}},
+				AtlasMapBossID = 4,
 				[NORMAL_DIFF] = {
+					{ 1, 273043 }, -- Wand of Mana Concentration
+					{ 2, 273044 }, -- Violet Sorcerer's Robes
+					{ 3, 273045 }, -- Drape of Shifting Energy
 				},
 			},
 			{
 				name = AL["Unstable Sentinel"],
-				AtlasMapBossID = 1,
+				npcID = 246017,
+				DisplayIDs = {{129954}},
+				AtlasMapBossID = 5,
 				[NORMAL_DIFF] = {
+					{ 1, 273046 }, -- Guardian's Dualblade
+					{ 2, 273047 }, -- Unstable Crystalline Shoulderpads
+					{ 3, 273048 }, -- Refractory Scaleguards
 				},
 			},
 			{
 				name = AL["Shade of the Archmage"],
-				AtlasMapBossID = 1,
+				npcID = 246020,
+				DisplayIDs = {{130061}},
+				AtlasMapBossID = 6,
 				[NORMAL_DIFF] = {
+					{ 1, 273049 }, -- Archmagister's Faceted Pendant
+					{ 2, 273051 }, -- Violet Sorcerer's Mantle
+					{ 3, 273052 }, -- Ponderous Orb
 				},
 			},
 			{
 				name = AL["Lyn the Ignored"],
-				AtlasMapBossID = 1,
+				npcID = 247032,
+				DisplayIDs = {{130235}},
+				AtlasMapBossID = 7,
 				[NORMAL_DIFF] = {
+					{ 1, 273053 }, -- Tendonscraper Dagger
+					{ 2, 273054 }, -- Cartilage Shapers
+					{ 3, 273055 }, -- Bonepile Gaze
 				},
 			},
 			{
 				name = AL["Atrexis the Grave Knight"],
-				AtlasMapBossID = 1,
+				npcID = 247126,
+				DisplayIDs = {{145787}},
+				AtlasMapBossID = 8,
 				[NORMAL_DIFF] = {
+					{ 1, 273032 }, -- Bonebinder's Signet
+					{ 2, 273033 }, -- Gravespike Repeater
+					{ 3, 273036 }, -- Graveweave Bindings
 				},
 			},
 			{
 				name = AL["Mana Wraith"],
-				AtlasMapBossID = 1,
+				npcID = 246931,
+				DisplayIDs = {{130220}},
+				AtlasMapBossID = 9,
 				[NORMAL_DIFF] = {
 				},
 			},
-			
+			{
+				name = AL["Trash"],
+				ExtraList = true,
+				[NORMAL_DIFF] = {
+					{ 1, 286987 }, -- Violet Sorcerer's Sandals
+					{ 2, 286988 }, -- Violet Sorcerer's Leggings
+					{ 3, 286989 }, -- Violet Sorcerer's Wraps
+					{ 4, 286990 }, -- Arcane Remnant Leggings
+					{ 5, 286991 }, -- Roused Nature Footwraps
+					{ 6, 286992 }, -- Construct's Grips
+					{ 7, 286993 }, -- Suffused Bindings
+					{ 8, 286994 }, -- Tattered Kirin Tor Cloak
+					{ 9, 286995 }, -- Guardian's Emblem
+					{ 10, 286996 }, -- City Guard's Tarnished Blade
+				},
+			},
 		},
 	}
 end
@@ -1302,6 +1478,11 @@ data["Gnomeregan"] = {
 			AtlasMapBossID = 1,
 			[NORMAL_DIFF] = {
 				{ 1,  9445 }, -- Grubbis Paws
+				isForever and { 2, 274042 } or nil, -- Skullduggery Belt
+				isForever and { 3, 274043 } or nil, -- Irradiated Shield
+				isForever and { 4, 6596 } or nil, -- Nightsky Wristbands
+				isForever and { 5, 12041 } or nil, -- Tundra Necklace
+				isForever and { 6, 6618 } or nil, -- Glimmering Shield
 			},
 		},
 		{ -- GnViscousFallout
@@ -1314,6 +1495,8 @@ data["Gnomeregan"] = {
 				{ 1,  9454 }, -- Acidic Walkers
 				{ 2,  9453 }, -- Toxic Revenger
 				{ 3,  9452 }, -- Hydrocane
+				isForever and { 4, 6601 } or nil, -- Infiltrator Buckler
+				isForever and { 5, 6624 } or nil, -- Glimmering Mail Pauldrons
 			},
 		},
 		{ -- GnElectrocutioner6000
@@ -1327,6 +1510,8 @@ data["Gnomeregan"] = {
 				{ 2,  9446 }, -- Electrocutioner Leg
 				{ 4,  9448 }, -- Spidertank Oilrag
 				{ 6,  6893 }, -- Workshop Key
+				isForever and { 3, 6601 } or nil, -- Infiltrator Buckler
+				isForever and { 5, 6619 } or nil, -- Glimmering Mail Greaves
 			},
 		},
 		{ -- GnCrowdPummeler960
@@ -1338,6 +1523,11 @@ data["Gnomeregan"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  9449 }, -- Manual Crowd Pummeler
 				{ 3,  9450 }, -- Gnomebot Operating Boots
+				isForever and { 2, 274068 } or nil, -- Thermaplugg Medal of Honor
+				isForever and { 4, 9849 } or nil, -- Durable Tunic
+				isForever and { 5, 6576 } or nil, -- Emblazoned Chestpiece
+				isForever and { 6, 9865 } or nil, -- Banded Helm
+				isForever and { 7, 11999 } or nil, -- Band of Thorns
 			},
 		},
 		{ -- GnDIAmbassador
@@ -1364,6 +1554,7 @@ data["Gnomeregan"] = {
 				{ 2,  9461 }, -- Charged Gear
 				{ 3,  9458 }, -- Thermaplugg's Central Core
 				{ 4,  9459 }, -- Thermaplugg's Left Arm
+				isForever and { 5, 4709 } or nil, -- Mail Combat Belt
 				{ 16, 4415 }, -- Schematic: Craftsman's Monocle
 				--{ 17, 4393 }, -- Craftsman's Monocle
 				{ 17, 4413 }, -- Schematic: Discombobulator Ray
@@ -1391,6 +1582,8 @@ data["Gnomeregan"] = {
 				{ 9,  9490 }, -- Gizmotron Megachopper
 				{ 11, 9489 }, -- Gyromatic Icemaker
 				{ 12, 11827 }, -- Schematic: Lil' Smoky
+				isForever and { 13, 9514 } or nil, -- Gnomeregan Amulet
+				isForever and { 14, 9513 } or nil, -- Gnomeregan Band
 				--{ 15, 11826 }, -- Lil' Smoky
 				{ 16, 9327 }, -- Security DELTA Data Access Card
 				{ 18, 7191 }, -- Fused Wiring
@@ -1426,6 +1619,8 @@ data["RazorfenKraul"] = {
 			AtlasMapBossID = 2,
 			[NORMAL_DIFF] = {
 				{ 1,  6681 }, -- Thornspike
+				isForever and { 2, 274159 } or nil, -- Thorncursed Grips
+				isForever and { 3, 274158 } or nil, -- Death Prophet Spine
 			},
 		},
 		{ -- RFKDeathSpeakerJargba
@@ -1449,6 +1644,7 @@ data["RazorfenKraul"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  6687 }, -- Corpsemaker
 				{ 3,  6686 }, -- Tusken Helm
+				isForever and { 2, 274161 } or nil, -- Quillord Mail Leggings
 			},
 		},
 		{ -- RFKRazorfenSpearhide
@@ -1470,6 +1666,7 @@ data["RazorfenKraul"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  6691 }, -- Swinetusk Shank
 				{ 3,  6690 }, -- Ferine Leggings
+				isForever and { 2, 274160 } or nil, -- Quilrager Throwing Axe
 			},
 		},
 		{ -- RFKBlindHunter
@@ -1516,6 +1713,9 @@ data["RazorfenKraul"] = {
 			Level = 28,
 			DisplayIDs = {{5184}},
 			[NORMAL_DIFF] = {
+				{ 1, 274149 }, -- Thornweaver Drape
+				{ 2, 274152 }, -- Roogug's Severed Head
+				{ 3, 274155 }, -- Geomancer Headdress
 			},
 		} or nil,
 		{ -- RFKTrash
@@ -1532,6 +1732,8 @@ data["RazorfenKraul"] = {
 				{ 8,  1976 }, -- Slaghammer
 				{ 9,  1975 }, -- Pysan's Old Greatsword
 				{ 10, 2549 }, -- Staff of the Shade
+				isForever and { 11, 6679 } or nil, -- Armor Piercer
+				isForever and { 12, 4738 } or nil, -- Vicar's Robe
 			},
 		},
 	},
@@ -1561,6 +1763,7 @@ data["ScarletMonasteryGraveyard"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  7682 }, -- Torturing Poker
 				{ 3,  7683 }, -- Bloody Brass Knuckles
+				isForever and { 2, 274290 } or nil, -- Painwalker Buckler
 			},
 		},
 		{ -- SMAzshir
@@ -1613,6 +1816,7 @@ data["ScarletMonasteryGraveyard"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  7685 }, -- Orb of the Forgotten Seer
 				{ 3,  7684 }, -- Bloodmage Mantle
+				isForever and { 2, 274291 } or nil, -- Polished Skullcap
 			},
 		},
 		{ -- SMGTrash
@@ -1633,6 +1837,19 @@ data["ScarletMonasteryGraveyard"] = {
 				{ 12, 7786 }, -- Headsplitter
 				{ 13, 7753 }, -- Bloodspiller
 				{ 14, 7730 }, -- Cobalt Crusher
+				isForever and { 15, 7755 } or nil, -- Flintrock Shoulders
+				isForever and { 16, 7759 } or nil, -- Archon Chestpiece
+				isForever and { 17, 7760 } or nil, -- Warchief Kilt
+				isForever and { 18, 1992 } or nil, -- Swampchill Fetish
+				isForever and { 19, 5756 } or nil, -- Sliverblade
+				isForever and { 20, 7736 } or nil, -- Fight Club
+				isForever and { 21, 8225 } or nil, -- Tainted Pierce
+				isForever and { 22, 7758 } or nil, -- Ruthless Shiv
+				isForever and { 23, 7757 } or nil, -- Windweaver Staff
+				isForever and { 24, 10328 } or nil, -- Scarlet Chestpiece
+				isForever and { 25, 10331 } or nil, -- Scarlet Gauntlets
+				isForever and { 26, 10329 } or nil, -- Scarlet Belt
+				isForever and { 27, 10333 } or nil, -- Scarlet Wristguards
 			},
 		},
 		{ -- SMScorn
@@ -1714,6 +1931,7 @@ data["ScarletMonasteryLibrary"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  7714 }, -- Hypnotic Blade
 				{ 2,  7713 }, -- Illusionary Rod
+				isForever and { 3, 274293 } or nil, -- Spellsever Crossbow
 				{ 4,  7712 }, -- Mantle of Doan
 				{ 5,  7711 }, -- Robe of Doan
 				AtlasLoot:GameVersion_GE(AtlasLoot.BC_VERSION_NUM, { 16,  34227 }), -- Deadman's Hand
@@ -1871,6 +2089,8 @@ data["ScarletMonasteryCathedral"] = {
 				{ 1,  7720 }, -- Whitemane's Chapeau
 				{ 2,  7722 }, -- Triune Amulet
 				{ 3,  7721 }, -- Hand of Righteousness
+				isForever and { 4, 7496 } or nil, -- Captain's Buckler
+				isForever and { 5, 14925 } or nil, -- Jouster's Chestplate
 			},
 		},
 		{ -- SMCTrash
@@ -1911,8 +2131,9 @@ data["ScarletMonasteryCathedral"] = {
 
 if isForever then
 	data["TheDrownedCity"] = {
-		name = "The Drowned City",
-		InstanceID = 0,
+		MapID = 16550,
+		InstanceID = 2970,
+		SubAreaIDs = { 17037, 17038, 17039, 17040, 17041, 17042, 17043, 17046 },
 		AtlasModule = ATLAS_MODULE_NAME,
 		ContentType = DUNGEON_CONTENT,
 		LoadDifficulty = NORMAL_DIFF,
@@ -1920,26 +2141,118 @@ if isForever then
 		items = {
 			{
 				name = AL["Zul'Alai"],
+				npcID = 258905,
+				DisplayIDs = {{144475}},
 				AtlasMapBossID = 1,
 				[NORMAL_DIFF] = {
+					{ 1, 274598 }, -- Bloodslash Axe
+					{ 2, 274599 }, -- Oathbound Bracers
+					{ 3, 274600 }, -- Berserker Shackles
+					{ 5, 271718 }, -- Linken's Boots of Iron
 				},
 			},
 			{
-				name = AL["Zin'aka"],
+				name = AL["Var'Taka"],
+				npcID = 258924,
+				DisplayIDs = {{144487}},
 				AtlasMapBossID = 2,
 				[NORMAL_DIFF] = {
+					{ 1, 274601 }, -- Harpoon of Command
+					{ 2, 274602 }, -- Brinebelly Leggings
+					{ 3, 274613 }, -- Priestess Cloak
+				},
+			},
+			{
+				name = AL["Captain Dreadrise"],
+				npcID = 260042,
+				DisplayIDs = {{142144}},
+				AtlasMapBossID = 3,
+				[NORMAL_DIFF] = {
+					{ 1, 274603 }, -- Dreadfrost Saber
+					{ 2, 274604 }, -- Frosty Blunderbuss
+					{ 3, 274605 }, -- Briny Sash
+					{ 5, 271718 }, -- Linken's Boots of Iron
 				},
 			},
 			{
 				name = AL["Deathless Marrow"],
-				AtlasMapBossID = 3,
+				npcID = 260202,
+				DisplayIDs = {{142245}},
+				AtlasMapBossID = 4,
 				[NORMAL_DIFF] = {
+					{ 1, 274606 }, -- Bloodspine Staff
+					{ 2, 274607 }, -- Viscera Spaulders
+					{ 3, 274614 }, -- Knucklebone Ring
+					{ 16, 276894 }, -- Ancient Gurubashi Idol
+				},
+			},
+			{
+				name = AL["Primeval Elemental"],
+				npcID = 263886,
+				DisplayIDs = {{143898}},
+				AtlasMapBossID = 5,
+				[NORMAL_DIFF] = {
+					{ 1, 274611 }, -- Robe of the Drowned
+					{ 2, 274612 }, -- Waterlogged Burial Shroud
+					{ 3, 274615 }, -- Heart of the Primeval
 				},
 			},
 			{
 				name = AL["Min'loth the Serpent"],
-				AtlasMapBossID = 4,
+				npcID = 260243,
+				DisplayIDs = {{142286}},
+				AtlasMapBossID = 6,
 				[NORMAL_DIFF] = {
+					{ 1, 274608 }, -- Maw of Min'loth
+					{ 2, 274609 }, -- Serpentbane Crown
+					{ 3, 274610 }, -- Ritual-Binder's Gloves
+					{ 5, 271718 }, -- Linken's Boots of Iron
+				},
+			},
+			{
+				name = AL["Gill"],
+				npcID = 264177,
+				DisplayIDs = {{144023}},
+				specialType = "rare",
+				[NORMAL_DIFF] = {
+					{ 1, 286646 }, -- Gill's Gills
+					{ 2, 286649 }, -- Tidebound Dagger
+				},
+			},
+			{
+				name = AL["Umbra"],
+				npcID = 264172,
+				DisplayIDs = {{144022}},
+				specialType = "rare",
+				[NORMAL_DIFF] = {
+					{ 1, 286658 }, -- Umbral Scaled Belt
+					{ 2, 286662 }, -- Deep-Dweller's Grips
+				},
+			},
+			{
+				name = AL["\"Pyromancer\" Braxton"],
+				npcID = 260468,
+				DisplayIDs = {{142457}},
+				specialType = "rare",
+				[NORMAL_DIFF] = {
+					{ 1, 286651 }, -- Flamestarter's Signet
+					{ 2, 286650 }, -- Pyromancer's Baton
+				},
+			},
+			{
+				name = AL["Trash"],
+				ExtraList = true,
+				[NORMAL_DIFF] = {
+					{ 1, 286997 }, -- Depth-Risen Leggings
+					{ 2, 286998 }, -- Deep Flora Bindings
+					{ 3, 286999 }, -- Deathcrawler's Chest
+					{ 4, 287000 }, -- Skin-Flayed Footguards
+					{ 5, 287001 }, -- Waterlogged Shoulderpads
+					{ 6, 287002 }, -- Risen Sentry's Links
+					{ 7, 287003 }, -- Corroded Handguards
+					{ 8, 287004 }, -- Touch of the Depths
+					{ 9, 287005 }, -- Sword of Dismemberment
+					{ 10, 287006 }, -- Resurged Axe
 				},
 			},
 		},
@@ -2077,17 +2390,108 @@ data["RazorfenDowns"] = {
 
 if isForever then
 	data["KroldokStronghold"] = {
-		name = "Krol'dok Stronghold",
-		InstanceID = 0,
+		MapID = 16842,
+		InstanceID = 3039,
 		AtlasModule = ATLAS_MODULE_NAME,
 		ContentType = DUNGEON_CONTENT,
 		LoadDifficulty = NORMAL_DIFF,
 		LevelRange = {38, 40, 45},
 		items = {
 			{
+				name = AL["Slavecrusher Grox"],
+				npcID = 258966,
+				DisplayIDs = {{141217}},
+				AtlasMapBossID = 1,
+				[NORMAL_DIFF] = {
+					{ 1, 274995 }, -- Slavecrusher Scepter
+					{ 2, 274996 }, -- Resistance Breaker Spaulder
+					{ 3, 274997 }, -- Chain of Binding
+					{ 16, 273101 }, -- Blueprint: Expert Campfire
+				},
+			},
+			{
+				name = AL["Twilight Commander Zarmok"],
+				npcID = 258972,
+				DisplayIDs = {{141219}},
+				AtlasMapBossID = 2,
+				[NORMAL_DIFF] = {
+					{ 1, 274998 }, -- Shadowlight Athame
+					{ 2, 274999 }, -- Shadecaster's Leggings
+					{ 3, 275000 }, -- Zarmok's Plated Signet
+				},
+			},
+			{
+				name = AL["War Handler Ashka"],
+				npcID = 259281,
+				DisplayIDs = {{141443}},
+				AtlasMapBossID = 3,
+				[NORMAL_DIFF] = {
+					{ 1, 275001 }, -- Bloodied Gutslicer
+					{ 2, 275002 }, -- War Handler's Gaze
+					{ 3, 275003 }, -- Worgbinder's Treads
+				},
+			},
+			{
+				name = AL["Bossman Toof"],
+				npcID = 264773,
+				DisplayIDs = {{14424}},
+				AtlasMapBossID = 4,
+				[NORMAL_DIFF] = {
+					{ 1, 286429 }, -- Big-Belly Belt
+					{ 2, 286430 }, -- Toofbreaker
+					{ 3, 286428 }, -- Band of Bossman
+				},
+			},
+			{
+				name = AL["Nar'gurk"],
+				npcID = 258964,
+				DisplayIDs = {{141215}},
+				AtlasMapBossID = 5,
+				[NORMAL_DIFF] = {
+					{ 1, 275004 }, -- Chain of the Corruptor
+					{ 2, 275005 }, -- Krol'dok Warplate Chest
+					{ 3, 275006 }, -- Krol'dok Warplate Helmet
+					{ 16, 267104 }, -- Tome of Twilight
+				},
+			},
+			{
+				name = AL["Overlord Mugg"],
+				npcID = 258968,
+				DisplayIDs = {{141218}},
+				AtlasMapBossID = 6,
+				[NORMAL_DIFF] = {
+					{ 1, 275007 }, -- Mugg's Jabber
+					{ 2, 275008 }, -- Mugg's Crosser
+					{ 3, 275009 }, -- Emblem of Slamming
+					{ 4, 275010 }, -- Strongly Scented Hood
+					{ 16, 271721 }, -- Krol'dok Ogre Key
+					{ 17, 267086 }, -- Eye of Mugg
+				},
+			},
+			{
+				name = AL["Kroog"],
+				npcID = 262716,
+				DisplayIDs = {{17273}},
+				specialType = "rare",
+				[NORMAL_DIFF] = {
+					{ 1, 279857 }, -- Kroog's Backscratcher
+					{ 2, 279863 }, -- Black Horn Necklace
+				},
+			},
+			{
 				name = AL["Trash"],
 				ExtraList = true,
 				[NORMAL_DIFF] = {
+					{ 1, 287007 }, -- Stretched Footpads
+					{ 2, 287008 }, -- Ogre Magi's Mantle
+					{ 3, 287009 }, -- Twilight Enforcer's Legs
+					{ 4, 287010 }, -- Outrider's Gloves
+					{ 5, 287011 }, -- Guise of Battle
+					{ 6, 287012 }, -- Krol'dok Warplate Gauntlets
+					{ 7, 287013 }, -- Krol'dok Warplate Legplates
+					{ 8, 287014 }, -- Krol'dok Warplate Pauldrons
+					{ 9, 287015 }, -- Supreme Smasher
+					{ 10, 287016 }, -- Shadow-Seer Orb
 				},
 			},
 		},
@@ -2165,6 +2569,10 @@ data["Uldaman"] = {
 				{ 1,  9409 }, -- Ironaya's Bracers
 				{ 2,  9407 }, -- Stoneweaver Leggings
 				{ 3,  9408 }, -- Ironshod Bludgeon
+				isForever and { 4, 274484 } or nil, -- Axe of Inevitable Ruin
+				isForever and { 5, 9936 } or nil, -- Embossed Plate Boots
+				isForever and { 6, 12025 } or nil, -- Twilight Orb
+				isForever and { 7, 12039 } or nil, -- Jet Chain
 			},
 		},
 		{ -- UldObsidianSentinel
@@ -2186,6 +2594,7 @@ data["Uldaman"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  9410 }, -- Cragfists
 				{ 3,  9411 }, -- Rockshard Pauldrons
+				isForever and { 2, 274431 } or nil, -- Sandstorm Staff
 			},
 		},
 		{ -- UldGalgannFirehammer
@@ -2199,6 +2608,7 @@ data["Uldaman"] = {
 				{ 2,  9412 }, -- Galgann's Fireblaster
 				{ 4,  11311 }, -- Emberscale Cape
 				{ 5,  9419 }, -- Galgann's Firehammer
+				isForever and { 3, 8262 } or nil, -- Imperial Leather Pants
 			},
 		},
 		{ -- UldGrimlok
@@ -2211,6 +2621,7 @@ data["Uldaman"] = {
 				{ 1,  9415 }, -- Grimlok's Tribal Vestments
 				{ 2,  9416 }, -- Grimlok's Charge
 				{ 4,  9414 }, -- Oilskin Leggings
+				isForever and { 3, 10180 } or nil, -- Chromite Pauldrons
 				{ 16, 7670 }, -- Shattered Necklace Sapphire
 			},
 		},
@@ -2224,6 +2635,7 @@ data["Uldaman"] = {
 				{ 1,  11118 }, -- Archaedic Stone
 				{ 2,  9413 }, -- The Rockpounder
 				{ 3,  9418 }, -- Stoneslayer
+				isForever and { 4, 274432 } or nil, -- Stone Keeper Spire
 			},
 		},
 		{ -- UldTrash
@@ -2240,8 +2652,12 @@ data["Uldaman"] = {
 				{ 8,  9432 }, -- Skullplate Bracers
 				{ 9,  9396 }, -- Legguards of the Vault
 				{ 10, 9393 }, -- Beacon of Hope
+				isForever and { 11, 274428 } or nil, -- Dark Golem Breastplate
 				{ 12, 7666 }, -- Shattered Necklace
 				--{ 13, 7673 }, -- Talvash's Enhancing Necklace
+				isForever and { 13, 7526 } or nil, -- Cabalist Spaulders
+				isForever and { 14, 7542 } or nil, -- Champion's Greaves
+				isForever and { 15, 274425 } or nil, -- White Obsidian Wand
 				{ 16, 9381 }, -- Earthen Rod
 				{ 17, 9426 }, -- Monolithic Bow
 				{ 18, 9422 }, -- Shadowforge Bushmaster
@@ -2255,6 +2671,8 @@ data["Uldaman"] = {
 				{ 26, 9425 }, -- Pendulum of Doom
 				{ 27, 9423 }, -- The Jackhammer
 				{ 28, 9391 }, -- The Shoveler
+				isForever and { 29, 274430 } or nil, -- Rock Sentinel Slicer
+				isForever and { 30, 274485 } or nil, -- Axe of Lingering Dread
 			},
 		},
 		{ -- UldBaelogsChest
@@ -2313,6 +2731,7 @@ data["Zul'Farrak"] = {
 				{ 1,  9640 }, -- Vice Grips
 				{ 2,  9641 }, -- Lifeblood Amulet
 				{ 3,  9639 }, -- The Hand of Antu'sul
+				isForever and { 4, 14839 } or nil, -- Tyrant's Legplates
 				{ 5,  9379 }, -- Sang'thraze the Deflector
 			},
 		},
@@ -2325,6 +2744,17 @@ data["Zul'Farrak"] = {
 			specialType = "quest",
 			[NORMAL_DIFF] = {
 				{ 1,  10660 }, -- First Mosh'aru Tablet
+				isForever and { 2, 15345 } or nil, -- Scorpashi Shoulder Pads
+				isForever and { 3, 15348 } or nil, -- Wolf Rider's Headgear
+				isForever and { 4, 15155 } or nil, -- Imposing Gloves
+				isForever and { 5, 15974 } or nil, -- Silksand Star
+				isForever and { 6, 2040 } or nil, -- Troll Protector
+				isForever and { 7, 5616 } or nil, -- Gutwrencher
+				isForever and { 8, 9482 } or nil, -- Witch Doctor's Cane
+				isForever and { 9, 9511 } or nil, -- Bloodletter Scalpel
+				isForever and { 10, 9480 } or nil, -- Eyegouger
+				isForever and { 11, 9483 } or nil, -- Flaming Incinerator
+				isForever and { 12, 9512 } or nil, -- Blackmetal Cape
 			},
 		},
 		{ -- ZFSandarrDunereaver
@@ -2359,6 +2789,10 @@ data["Zul'Farrak"] = {
 			specialType = "quest",
 			[NORMAL_DIFF] = {
 				{ 1,  9471 }, -- Nekrum's Medallion
+				isForever and { 2, 9299 } or nil, -- Brutish Helmet
+				isForever and { 3, 9482 } or nil, -- Witch Doctor's Cane
+				isForever and { 4, 9511 } or nil, -- Bloodletter Scalpel
+				isForever and { 5, 9480 } or nil, -- Eyegouger
 			},
 		},
 		{ -- ZFSezzziz
@@ -2393,6 +2827,15 @@ data["Zul'Farrak"] = {
 			AtlasMapBossID = 5,
 			[NORMAL_DIFF] = {
 				{ 1,  8444 }, -- Executioner's Key
+				isForever and { 2, 14766 } or nil, -- Bonelink Legplates
+				isForever and { 3, 2040 } or nil, -- Troll Protector
+				isForever and { 4, 6440 } or nil, -- Brainlash
+				isForever and { 5, 5616 } or nil, -- Gutwrencher
+				isForever and { 6, 9482 } or nil, -- Witch Doctor's Cane
+				isForever and { 7, 9511 } or nil, -- Bloodletter Scalpel
+				isForever and { 8, 9480 } or nil, -- Eyegouger
+				isForever and { 9, 9483 } or nil, -- Flaming Incinerator
+				isForever and { 10, 9512 } or nil, -- Blackmetal Cape
 			},
 		},
 		{ -- ZFSergeantBly
@@ -2404,6 +2847,8 @@ data["Zul'Farrak"] = {
 			specialType = "quest",
 			[NORMAL_DIFF] = {
 				{ 1,  8548 }, -- Divino-matic Rod
+				isForever and { 2, 5616 } or nil, -- Gutwrencher
+				isForever and { 3, 9482 } or nil, -- Witch Doctor's Cane
 			},
 		},
 		{ -- ZFHydromancerVelratha
@@ -2416,6 +2861,11 @@ data["Zul'Farrak"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  9234 }, -- Tiara of the Deep
 				{ 2,  10661 }, -- Second Mosh'aru Tablet
+				isForever and { 3, 12008 } or nil, -- Ring of Saviors
+				isForever and { 4, 5616 } or nil, -- Gutwrencher
+				isForever and { 5, 9481 } or nil, -- The Minotaur
+				isForever and { 6, 9483 } or nil, -- Flaming Incinerator
+				isForever and { 7, 9512 } or nil, -- Blackmetal Cape
 			},
 		},
 		{ -- ZFGahzrilla
@@ -2427,6 +2877,8 @@ data["Zul'Farrak"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  9469 }, -- Gahz'rilla Scale Armor
 				{ 3,  9467 }, -- Gahz'rilla Fang
+				isForever and { 2, 14756 } or nil, -- Khan's Mantle
+				isForever and { 4, 14258 } or nil, -- Gaea's Cloak
 			},
 		},
 		{ -- ZFChiefUkorzSandscalp
@@ -2440,6 +2892,7 @@ data["Zul'Farrak"] = {
 				{ 2,  9476 }, -- Big Bad Pauldrons
 				{ 3,  9478 }, -- Ripsaw
 				{ 4,  9477 }, -- The Chief's Enforcer
+				isForever and { 5, 14264 } or nil, -- Bloodwoven Mask
 				{ 6,  11086 }, -- Jang'thraze the Protector
 			},
 		},
@@ -2452,6 +2905,9 @@ data["Zul'Farrak"] = {
 			specialType = "rare",
 			[NORMAL_DIFF] = {
 				{ 1,  12470 }, -- Sandstalker Ankleguards
+				isForever and { 2, 2040 } or nil, -- Troll Protector
+				isForever and { 3, 6440 } or nil, -- Brainlash
+				isForever and { 4, 9512 } or nil, -- Blackmetal Cape
 			},
 		},
 		{ -- ZFTrash
@@ -2469,6 +2925,7 @@ data["Zul'Farrak"] = {
 				{ 9,  9481 }, -- The Minotaur
 				{ 10, 9480 }, -- Eyegouger
 				{ 11, 9482 }, -- Witch Doctor's Cane
+				isForever and { 12, 12010 } or nil, -- Lodestone Hoop
 				{ 13, 9243 }, -- Shriveled Heart
 			},
 		},
@@ -2566,6 +3023,7 @@ data["Maraudon"] = {
 				{ 1,  17740 }, -- Soothsayer's Headdress
 				{ 2,  17739 }, -- Grovekeeper's Drape
 				{ 3,  17738 }, -- Claw of Celebras
+				isForever and { 4, 14289 } or nil, -- Highborne Bracelets
 			},
 		},
 		{ -- MaraLandslide
@@ -2579,6 +3037,10 @@ data["Maraudon"] = {
 				{ 2,  17736 }, -- Rockgrip Gauntlets
 				{ 3,  17737 }, -- Cloud Stone
 				{ 4,  17943 }, -- Fist of Stone
+				isForever and { 5, 15586 } or nil, -- Ironhide Greaves
+				isForever and { 6, 15364 } or nil, -- Keeper's Gloves
+				isForever and { 7, 14793 } or nil, -- High Chief's Belt
+				isForever and { 8, 14791 } or nil, -- Protector Ankleguards
 			},
 		},
 		{ -- MaraTinkererGizlock
@@ -2603,6 +3065,8 @@ data["Maraudon"] = {
 				{ 1,  17732 }, -- Rotgrip Mantle
 				{ 2,  17728 }, -- Albino Crocscale Boots
 				{ 3,  17730 }, -- Gatorbite Axe
+				isForever and { 4, 14949 } or nil, -- Bloodforged Chestpiece
+				isForever and { 5, 15615 } or nil, -- Formidable Legguards
 			},
 		},
 		{ -- MaraPrincessTheradras
@@ -2620,6 +3084,8 @@ data["Maraudon"] = {
 				{ 7,  17713 }, -- Blackstone Ring
 				{ 8,  17710 }, -- Charstone Dirk
 				{ 9,  17766 }, -- Princess Theradras' Scepter
+				isForever and { 10, 14964 } or nil, -- Lofty Sabatons
+				isForever and { 11, 9297 } or nil, -- Brutish Breastplate
 			},
 		},
 		{ -- MaraNamelesProphet
@@ -2679,17 +3145,86 @@ data["Maraudon"] = {
 
 if isForever then
 	data["AlcazPrison"] = {
-		name = "Alcaz Prison",
-		InstanceID = 0,
+		MapID = 16620,
+		InstanceID = 2994,
 		AtlasModule = ATLAS_MODULE_NAME,
 		ContentType = DUNGEON_CONTENT,
 		LoadDifficulty = NORMAL_DIFF,
 		LevelRange = {45, 48, 53},
 		items = {
 			{
+				name = AL["Overseer Wrex"],
+				npcID = 255391,
+				DisplayIDs = {{7914}},
+				AtlasMapBossID = 1,
+				[NORMAL_DIFF] = {
+					{ 1, 276732 }, -- Alcaz Willcrusher
+					{ 2, 276733 }, -- Grips of Control
+					{ 3, 276734 }, -- Wrex's Pinky Ring
+					{ 16, 263992 }, -- Overseer's Keyring
+				},
+			},
+			{
+				name = AL["Tidemistress Ca'zass"],
+				npcID = 255997,
+				DisplayIDs = {{4973}},
+				AtlasMapBossID = 2,
+				[NORMAL_DIFF] = {
+					{ 1, 276735 }, -- Tidesong Wand
+					{ 2, 276736 }, -- Seascale Bracers
+					{ 3, 276737 }, -- Cloak of the Tidemistress
+					{ 16, 273883 }, -- Ca'zass's Head
+				},
+			},
+			{
+				name = AL["Katerina the Cleaner"],
+				npcID = 257016,
+				DisplayIDs = {{2317}},
+				AtlasMapBossID = 3,
+				[NORMAL_DIFF] = {
+					{ 1, 276738 }, -- Katerina's Shanker
+					{ 2, 276739 }, -- Cutthroat Chestguard
+					{ 3, 276740 }, -- Sentimental Locket
+				},
+			},
+			{
+				name = AL["The Questioner"],
+				npcID = 256236,
+				DisplayIDs = {{140092}},
+				AtlasMapBossID = 4,
+				[NORMAL_DIFF] = {
+					{ 1, 276741 }, -- Defias Enforcer's Shoulderpads
+					{ 2, 276742 }, -- Girdle of Extracted Answers
+					{ 3, 276743 }, -- Fingerbreaker Stamp
+					{ 16, 274029 }, -- Ornate Shackle Key
+				},
+			},
+			{
+				name = AL["Blazeroar"],
+				npcID = {255702, 255707}, -- Blazeroar, Zarla Ober
+				DisplayIDs = {{149885}, {139053}},
+				AtlasMapBossID = 5,
+				[NORMAL_DIFF] = {
+					{ 1, 276745 }, -- Beastbond Robe
+					{ 2, 276744 }, -- Zarla's Snack Pouch
+					{ 3, 276746 }, -- Defias Enforcer's Legguards
+					{ 16, 276890 }, -- Zarla's Journal
+				},
+			},
+			{
 				name = AL["Trash"],
 				ExtraList = true,
 				[NORMAL_DIFF] = {
+					{ 1, 287017 }, -- Chaplain's Mitre
+					{ 2, 287018 }, -- Compound Gloves
+					{ 3, 287019 }, -- Defias Enforcer's Mask
+					{ 4, 287020 }, -- Defias Enforcer's Chest
+					{ 5, 287021 }, -- Defias Enforcer's Prowlers
+					{ 6, 287022 }, -- Spaulders of Containment
+					{ 7, 287023 }, -- Iron-Wrought Cuffs
+					{ 8, 287024 }, -- Mark of Captivity
+					{ 9, 287025 }, -- Enchantresses' Spire
+					{ 10, 287026 }, -- Escape Plan
 				},
 			},
 		},
@@ -2774,6 +3309,7 @@ data["TheTempleOfAtal'Hakkar"] = {
 				{ 1,  10806 }, -- Vestments of the Atal'ai Prophet
 				{ 2,  10808 }, -- Gloves of the Atal'ai Prophet
 				{ 3,  10807 }, -- Kilt of the Atal'ai Prophet
+				isForever and { 4, 10147 } or nil, -- Wanderer's Gloves
 			},
 		},
 		{ -- STOgom
@@ -2871,6 +3407,8 @@ data["TheTempleOfAtal'Hakkar"] = {
 				{ 7,  10837 }, -- Tooth of Eranikus
 				{ 8,  10828 }, -- Dire Nail
 				{ 10, 10454 }, -- Essence of Eranikus
+				isForever and { 11, 10147 } or nil, -- Wanderer's Gloves
+				isForever and { 12, 10202 } or nil, -- Templar Boots
 			},
 		},
 		{ -- STTrash
@@ -2889,6 +3427,7 @@ data["TheTempleOfAtal'Hakkar"] = {
 				{ 10, 10626 }, -- Ragehammer
 				{ 11, 10628 }, -- Deathblow
 				{ 12, 10627 }, -- Bludgeon of the Grinning Dog
+				isForever and { 13, 220606 } or nil, -- Idol of the Dream
 				{ 16, 10782 }, -- Hakkari Shroud
 				{ 17, 10781 }, -- Hakkari Breastplate
 				{ 18, 10780 }, -- Mark of Hakkar
@@ -2955,6 +3494,7 @@ data["BlackrockDepths"] = {
 				{ 2,  11627 }, -- Fleetfoot Greaves
 				{ 3,  11628 }, -- Houndmaster's Bow
 				{ 4,  11629 }, -- Houndmaster's Rifle
+				isForever and { 5,  10172 } or nil, -- Crusader's Armor
 			},
 		},
 		-- ## RING START
@@ -3229,6 +3769,7 @@ data["BlackrockDepths"] = {
 				{ 27, 15759 }, -- Pattern: Black Dragonscale Breastplate
 				{ 28, 11325 }, -- Dark Iron Ale Mug
 				{ 29, 11602 }, -- Grim Guzzler Key
+				isForever and { 30, 276877 } or nil, -- Brewmancer Nightcap
 			},
 		},
 		{ -- Phalanx
@@ -3243,6 +3784,7 @@ data["BlackrockDepths"] = {
 				{ 2,  11745 }, -- Fists of Phalanx
 				{ 3, 11744 }, -- Bloodfist
 				{ 4, 11743 }, -- Rockfist
+				isForever and { 5, 276879 } or nil, -- Backroom Bulwark
 			},
 		},
 		{ -- BRDFlamelash
@@ -3425,17 +3967,138 @@ data["BlackrockDepths"] = {
 
 if isForever then
 	data["BlackmawHold"] = {
-		name = "Blackmaw Hold",
-		InstanceID = 0,
+		MapID = 16554,
+		InstanceID = 2974,
+		SubAreaIDs = { 17309, 17310, 17311, 17312, 17313 },
 		AtlasModule = ATLAS_MODULE_NAME,
 		ContentType = DUNGEON_CONTENT,
 		LoadDifficulty = NORMAL_DIFF,
 		LevelRange = {52, 55, 60},
 		items = {
 			{
+				name = AL["Withermaw"],
+				npcID = 247195,
+				DisplayIDs = {{140708}},
+				AtlasMapBossID = 1,
+				[NORMAL_DIFF] = {
+					{ 1, 280062 }, -- Cloak of the Fleshborer
+					{ 2, 280063 }, -- Bloodfur Bulwark
+					{ 3, 280064 }, -- Withering Grips
+					{ 16, 249697 }, -- Claws of the Great Bear
+				},
+			},
+			{
+				name = AL["Impaan the Imprisoner"],
+				npcID = 247206,
+				DisplayIDs = {{130432}},
+				AtlasMapBossID = 2,
+				[NORMAL_DIFF] = {
+					{ 1, 280056 }, -- Flameslash Crescent
+					{ 2, 280057 }, -- Robes of Dark Summons
+					{ 3, 280058 }, -- Impish Chain Hood
+				},
+			},
+			{
+				name = AL["Elder Shaman Bloodmane"],
+				npcID = 247209,
+				DisplayIDs = {{130440}},
+				AtlasMapBossID = 3,
+				[NORMAL_DIFF] = {
+					{ 1, 280068 }, -- Bloody Claws of Attack
+					{ 2, 280069 }, -- Shamanic Wristguards
+					{ 3, 280070 }, -- Veilpiercer Girdle
+					{ 16, 276893 }, -- Blackmaw Ritual Totem
+					{ 17, 286415 }, -- Reliquary of Tyr
+				},
+			},
+			{
+				name = AL["Bonesnout the Unbroken"],
+				npcID = 247198,
+				DisplayIDs = {{130427}},
+				AtlasMapBossID = 4,
+				[NORMAL_DIFF] = {
+					{ 1, 280059 }, -- Tuskblade Halberd
+					{ 2, 280060 }, -- Lucky Shovelnose Tuft
+					{ 3, 280061 }, -- Spike Crested Bracers
+					{ 16, 249696 }, -- Tusks of the Unbroken
+				},
+			},
+			{
+				name = AL["Varrox Bleakhoof"],
+				npcID = 247234,
+				DisplayIDs = {{130447}},
+				AtlasMapBossID = 5,
+				[NORMAL_DIFF] = {
+					{ 1, 280074 }, -- Scalding Flamehoof
+					{ 2, 280075 }, -- Bleak Eye Shoulderplates
+					{ 3, 280076 }, -- Horns of Varrox
+					{ 16, 272027 }, -- Mark of Xavius
+					{ 17, 249692 }, -- Head of Varrox Bleakhoof
+				},
+			},
+			{
+				name = AL["Blackmaw Behemoth"],
+				npcID = 247207,
+				DisplayIDs = {{130436}},
+				AtlasMapBossID = 6,
+				[NORMAL_DIFF] = {
+					{ 1, 280065 }, -- Behemoth Bones
+					{ 2, 280066 }, -- Trousers of the Ebon Giant
+					{ 3, 280067 }, -- Blackmaw Chain Belt
+				},
+			},
+			{
+				name = AL["Unbound Spirit"],
+				npcID = 247231,
+				DisplayIDs = {{131644}},
+				AtlasMapBossID = 7,
+				[NORMAL_DIFF] = {
+					{ 1, 280071 }, -- Flamebreak Talisman
+					{ 2, 280072 }, -- Cowl of Dark Ambition
+					{ 3, 280073 }, -- Burnished Pridescales
+				},
+			},
+			{
+				name = AL["Moontouched Wanderer"],
+				npcID = 269104,
+				DisplayIDs = {{12235}},
+				specialType = "rare",
+				[NORMAL_DIFF] = {
+					{ 1, 280079 }, -- Lunarlight Robe
+					{ 2, 280080 }, -- Claymore of Two Moons
+				},
+			},
+			{
+				name = AL["Tunnelweb Matriarch"],
+				npcID = 250034,
+				DisplayIDs = {{2424}},
+				specialType = "rare",
+				[NORMAL_DIFF] = {
+					{ 1, 280085 }, -- Tunnelweb Pincer
+				},
+			},
+			{
+				name = AL["Sabella No-Eyes"],
+				npcID = 269151,
+				DisplayIDs = {{6829}},
+				specialType = "rare",
+				[NORMAL_DIFF] = {
+					{ 1, 280084 }, -- Furbolg Rib Protector
+				},
+			},
+			{
 				name = AL["Trash"],
 				ExtraList = true,
 				[NORMAL_DIFF] = {
+					{ 1, 287028 }, -- Tormented Cuffs
+					{ 2, 287029 }, -- Nature Guardian's Legguards
+					{ 3, 287030 }, -- Blackmaw Bindings
+					{ 4, 287031 }, -- Spearfisher's Waders
+					{ 5, 287032 }, -- Den Champion's Binding
+					{ 6, 287033 }, -- Furbolg Berserker's Boots
+					{ 7, 287034 }, -- Grove Subjugator's Blade
+					{ 8, 287035 }, -- Demon Worshipper's Necklace
+					{ 9, 287036 }, -- Satyr's Touch
 				},
 			},
 		},
@@ -3706,6 +4369,9 @@ data["LowerBlackrockSpire"] = {
 				{ 10, 16673 }, -- Cord of Elements
 				{ 11, 16736 }, -- Belt of Valor
 				{ 12, 16735 }, -- Bracers of Valor
+				isForever and { 13, 13260 } or nil, -- Wind Dancer Boots
+				isForever and { 14, 16717 } or nil, -- Wildheart Gloves
+				isForever and { 15, 13371 } or nil, -- Father Flame
 				{ 16, 15749 }, -- Pattern: Volcanic Breastplate
 				{ 17, 15775 }, -- Pattern: Volcanic Shoulders
 				{ 18, 13494 }, -- Recipe: Greater Fire Protection Potion
@@ -3920,6 +4586,8 @@ data["UpperBlackrockSpire"] = {
 				{ 9,  16680 }, -- Beaststalker's Belt
 				{ 10, 16673 }, -- Cord of Elements
 				{ 11, 16735 }, -- Bracers of Valor
+				isForever and { 12, 16717 } or nil, -- Wildheart Gloves
+				isForever and { 13, 13371 } or nil, -- Father Flame
 				{ 16, 16247 }, -- Formula: Enchant 2H Weapon - Superior Impact
 			},
 		},
@@ -4016,6 +4684,7 @@ data["DireMaulEast"] = {
 				{ 2,  18311 }, -- Quel'dorai Channeling Rod
 				{ 4,  18301 }, -- Lethtendris's Wand
 				{ 5,  18302 }, -- Band of Vigor
+				isForever and { 6,  18354 } or nil, -- Pimgib's Collar
 			},
 		},
 		{ -- DMEAlzzin
@@ -4051,6 +4720,12 @@ data["DireMaulEast"] = {
 				{ 8,  18332 }, -- Libram of Rapidity
 				{ 10, 18255 }, -- Runn Tum Tuber
 				{ 11, 18297 }, -- Thornling Seed
+				isForever and { 12, 18339 } or nil, -- Orphic Bracers
+				isForever and { 13, 18338 } or nil, -- Wand of Arcane Potency
+				isForever and { 14, 18343 } or nil, -- Eidolon Cloak
+				isForever and { 15, 18340 } or nil, -- Eidolon Talisman
+				isForever and { 16, 18341 } or nil, -- Petrified Band
+				isForever and { 17, 18344 } or nil, -- Stonebark Gauntlets
 			},
 		},
 		{ -- DMEIsalien
@@ -4911,17 +5586,148 @@ data["Scholomance"] = {
 
 if isForever then
 	data["ShapersTerrace"] = {
-		name = "Shaper's Terrace",
-		InstanceID = 0,
+		MapID = 16667,
+		InstanceID = 3001,
+		SubAreaIDs = { 16928, 16929, 16930, 16931, 16932, 16933, 16934, 16935, 16937, 17036 },
 		AtlasModule = ATLAS_MODULE_NAME,
 		ContentType = DUNGEON_CONTENT,
 		LoadDifficulty = NORMAL_DIFF,
 		LevelRange = {55, 58, 60},
 		items = {
 			{
+				name = AL["Titanosaur"],
+				npcID = 253201,
+				DisplayIDs = {{142989}},
+				AtlasMapBossID = 1,
+				[NORMAL_DIFF] = {
+					{ 1, 280009 }, -- Titanosaur Scale Pendant
+					{ 2, 280010 }, -- Gargantuan Wristguards
+					{ 3, 280011 }, -- Deeproar Cord
+				},
+			},
+			{
+				name = AL["Tor'Rel"],
+				npcID = 261811,
+				DisplayIDs = {{143039}},
+				AtlasMapBossID = 2,
+				[NORMAL_DIFF] = {
+					{ 1, 280012 }, -- Talon of Tor'Rel
+					{ 2, 280013 }, -- Frostfang Mail Vest
+					{ 3, 280014 }, -- Raptorscale Bulwark
+				},
+			},
+			{
+				name = AL["Thunderhoof"],
+				npcID = 261812,
+				DisplayIDs = {{144514}},
+				AtlasMapBossID = 3,
+				[NORMAL_DIFF] = {
+					{ 1, 280018 }, -- Hammer of Thundering Hooves
+					{ 2, 280019 }, -- Dinofrill Casque
+					{ 3, 280020 }, -- Deep Jungle Rifle
+				},
+			},
+			{
+				name = AL["Venomridge"],
+				npcID = 261813,
+				DisplayIDs = {{144511}},
+				AtlasMapBossID = 4,
+				[NORMAL_DIFF] = {
+					{ 1, 280015 }, -- Venomvessel Ring
+					{ 2, 280016 }, -- Spiderchitin Wrap
+					{ 3, 280017 }, -- Octoclaw Chain Boots
+				},
+			},
+			{
+				name = AL["Direhorn Matriarch"],
+				npcID = 262127,
+				DisplayIDs = {{144515}},
+				AtlasMapBossID = 5,
+				[NORMAL_DIFF] = {
+					{ 1, 280021 }, -- Tooth of the Matriarch
+					{ 2, 280022 }, -- Scaleguard Scimitar
+					{ 3, 280045 }, -- Regal Direhorn Drape
+				},
+			},
+			{
+				name = AL["Cinder"],
+				npcID = 261974,
+				DisplayIDs = {{143035}},
+				AtlasMapBossID = 6,
+				[NORMAL_DIFF] = {
+					{ 1, 280028 }, -- Heartflame Gauntlets
+					{ 2, 280029 }, -- Cinderedge Crescent
+				},
+			},
+			{
+				name = AL["King Op"],
+				npcID = 261993,
+				DisplayIDs = {{143129}},
+				AtlasMapBossID = 7,
+				[NORMAL_DIFF] = {
+				},
+			},
+			{
+				name = AL["Snowtalon"],
+				npcID = 262297,
+				DisplayIDs = {{143122}},
+				AtlasMapBossID = 8,
+				[NORMAL_DIFF] = {
+					{ 1, 280026 }, -- Albinofur Grips
+					{ 2, 280027 }, -- Crownroar Chestplate
+				},
+			},
+			{
+				name = AL["Bolt"],
+				npcID = 262081,
+				DisplayIDs = {{143063}},
+				AtlasMapBossID = 9,
+				[NORMAL_DIFF] = {
+					{ 1, 280031 }, -- Sparklance Wand
+					{ 2, 280032 }, -- Bolt's Charged Eyeball
+				},
+			},
+			{
+				name = AL["Vitrix"],
+				npcID = 272561,
+				DisplayIDs = {{147098}},
+				AtlasMapBossID = 10,
+				[NORMAL_DIFF] = {
+					{ 1, 280026 }, -- Albinofur Grips
+					{ 2, 280027 }, -- Crownroar Chestplate
+					{ 3, 280028 }, -- Heartflame Gauntlets
+					{ 4, 280031 }, -- Sparklance Wand
+					{ 5, 280032 }, -- Bolt's Charged Eyeball
+				},
+			},
+			{
+				name = AL["Nanaya"],
+				npcID = 261809,
+				DisplayIDs = {{143832}},
+				AtlasMapBossID = 11,
+				[NORMAL_DIFF] = {
+					{ 1, 280023 }, -- Nanaya's Control Spire
+					{ 2, 280024 }, -- Legplates of Reinforced Crystal
+					{ 3, 280025 }, -- Leggings of Curation
+					{ 16, 273128 }, -- Maker's Spark
+					{ 17, 272028 }, -- Freya's Sigil
+					{ 18, 273116 }, -- Blueprint: Arcane Forge
+				},
+			},
+			{
 				name = AL["Trash"],
 				ExtraList = true,
 				[NORMAL_DIFF] = {
+					{ 1, 287037 }, -- Shaper's Robe
+					{ 2, 287038 }, -- Naturopathy Footpads
+					{ 3, 287039 }, -- Tattered Explorer's Cuffs
+					{ 4, 287040 }, -- Dinosaur Hide Belt
+					{ 5, 287041 }, -- Time-Forgotten Bindings
+					{ 6, 287042 }, -- Pauldrons of the Stone Guardian
+					{ 7, 287043 }, -- Predaceous Band
+					{ 8, 287044 }, -- Predator's Shroud
+					{ 9, 287045 }, -- Ancient Mattock
+					{ 10, 287046 }, -- Pylon Poker
 				},
 			},
 		},
@@ -5307,6 +6113,7 @@ data["Stratholme"] = {
 			Level = 60,
 			DisplayIDs = {{10519}},
 			[NORMAL_DIFF] = {
+				{ 1, 276396 }, -- Ezra's Seal of Authenticity
 			},
 		} or nil,
 		{ -- STRATTrash
@@ -7492,8 +8299,7 @@ data["Naxxramas"] = {
 
 if isForever then
 	data["HalfPintTavern"] = {
-		name = "Half-Pint Tavern",
-		MapID = 3002,
+		MapID = 16632,
 		InstanceID = 3002,
 		AtlasModule = ATLAS_MODULE_NAME,
 		ContentType = DUNGEON_CONTENT,
@@ -7521,11 +8327,11 @@ if isForever then
 		name = "The Barrow Deeps",
 		InstanceID = 0,
 		AtlasModule = ATLAS_MODULE_NAME,
-		ContentType = RAID20_CONTENT,
-		LoadDifficulty = RAID20_DIFF,
+		ContentType = RAID10_CONTENT,
+		LoadDifficulty = RAID10_DIFF,
 		items = {
 			{
-				name = AL["Deepscar Matriarch"],
+				name = AL["Chillhowl"], -- formerly Deepscar Matriarch
 				AtlasMapBossID = 1,
 				[NORMAL_DIFF] = {
 				},
